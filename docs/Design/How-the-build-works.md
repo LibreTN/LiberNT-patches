@@ -49,7 +49,7 @@ asked for.
 
 The tag is `v<MAJOR>.<MINOR>.<PATCH_LEVEL>[-<BUILD_TYPE>]-wekan-<YYYYMMDD>-<upstream commit>`,
 for example `v0.4.17-dev-wekan-20261113-d02ef2e0db2`, from upstream's
-sdk/include/reactos/version.cmake. The `-wekan-` tells it from upstream's
+sdk/include/libernt/version.cmake. The `-wekan-` tells it from upstream's
 mirrored tags (`nt10.0-043-...`, `icu-72.1-1`).
 
 ## Release All Missing
@@ -73,7 +73,7 @@ the release is. The maintainer keeps wekan/LiberNT's branch equal to upstream
 with these patches by pushing it from a checkout:
 
 ```sh
-./build.sh source              # LiberNT/ = upstream main-nt10 + the patches
+./build.sh source              # LiberNT/ = upstream master + the patches
 git -C LiberNT push git@github.com:wekan/LiberNT.git libernt-patches:main-nt10 --force-with-lease
 ```
 

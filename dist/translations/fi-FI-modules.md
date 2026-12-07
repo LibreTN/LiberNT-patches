@@ -16,7 +16,6 @@ include under `LANGUAGE_FI_FI`, with `#pragma code_page(65001)` where the
 | base/system/conhost | lang/fi-FI.rc | the console host's menu and settings dialogs |
 | base/shell/progman | lang/fi-FI.rc | Program Manager, from new_resources.rc |
 | dll/win32/tzres | lang/fi-FI.rc | the time zone names: "Länsi-Euroopan normaaliaika", "(UTC+02:00) Helsinki, Kiova, Riika, Sofia, Tallinna, Vilna" |
-| dll/shellext/shellbtrfs | lang/fi-FI.rc | the Btrfs pages of Explorer: properties, balance, scrub, devices, send and receive |
 
 joy's and winmm's existing lang/ files are older than their `.rc` and no longer
 built; they are left as they are. storprop is not here: its only resource is a

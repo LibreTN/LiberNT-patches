@@ -11,7 +11,7 @@
 #                 release workflows use "LiberNT", which is the top directory of
 #                 both LiberNT-<tag>-source-*.zip files.
 #   ref           upstream branch, tag or commit (full or abbreviated) to build;
-#                 empty = upstream's default branch (main-nt10), unreleased
+#                 empty = upstream's default branch, unreleased
 #                 changes included.
 #
 # The commits, in this order, on a branch named libernt-patches:
@@ -32,7 +32,7 @@
 #   SOURCE_REF          the ref that was asked for
 #   UPSTREAM_COMMIT     the upstream commit it resolved to
 #   UPSTREAM_SHORT      its first 11 characters, as upstream's own tags use
-#   LIBERNT_VERSION     MAJOR.MINOR.PATCH_LEVEL from sdk/include/reactos/version.cmake
+#   LIBERNT_VERSION     MAJOR.MINOR.PATCH_LEVEL from upstream version.cmake
 #   LIBERNT_BUILD_TYPE  its KERNEL_VERSION_BUILD_TYPE ("dev"), possibly empty
 #   PATCHED_COMMIT      the top commit of the libernt-patches branch
 #   PATCHES_APPLIED     how many commits were added
@@ -71,10 +71,15 @@ else
 fi
 git checkout --quiet -B libernt-patches "$COMMIT"
 
-ver() { sed -n "s/^set(KERNEL_VERSION_$1 \"\(.*\)\")\$/\1/p" sdk/include/reactos/version.cmake; }
+version_file=sdk/include/libernt/version.cmake
+if [ ! -f "$version_file" ]; then
+  version_file=sdk/include/reactos/version.cmake
+fi
+[ -f "$version_file" ] || { echo "apply-patches.sh: no version.cmake in upstream ${REF} (${COMMIT})" >&2; exit 1; }
+ver() { sed -n "s/^set(KERNEL_VERSION_$1 \"\(.*\)\")\$/\1/p" "$version_file"; }
 VERSION="$(ver MAJOR).$(ver MINOR).$(ver PATCH_LEVEL)"
 BUILD_TYPE="$(ver BUILD_TYPE)"
-case "$VERSION" in *[!0-9.]*|.*|*..*|*.) echo "apply-patches.sh: no version in sdk/include/reactos/version.cmake ($VERSION)" >&2; exit 1 ;; esac
+case "$VERSION" in *[!0-9.]*|.*|*..*|*.) echo "apply-patches.sh: no version in $version_file ($VERSION)" >&2; exit 1 ;; esac
 echo "Upstream ${REF} is ${COMMIT} (LiberNT ${VERSION}${BUILD_TYPE:+-$BUILD_TYPE})."
 
 export GIT_COMMITTER_NAME="$NAME" GIT_COMMITTER_EMAIL="$EMAIL"

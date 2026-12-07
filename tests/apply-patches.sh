@@ -22,8 +22,8 @@ g() { git -c user.name=Upstream -c user.email=up@example.org -c init.defaultBran
 
 # The fixture upstream: a version.cmake, an English resource, a script.
 UP="$TMP/upstream"
-mkdir -p "$UP/sdk/include/reactos" "$UP/base/app/lang"
-cat > "$UP/sdk/include/reactos/version.cmake" <<'EOF'
+mkdir -p "$UP/sdk/include/libernt" "$UP/base/app/lang"
+cat > "$UP/sdk/include/libernt/version.cmake" <<'EOF'
 set(KERNEL_VERSION_MAJOR "0")
 set(KERNEL_VERSION_MINOR "4")
 set(KERNEL_VERSION_PATCH_LEVEL "17")
@@ -70,6 +70,16 @@ else fail "apply-patches.sh failed: $(tail -3 "$TMP/out.txt")"; fi
 if run two "$(git -C "$UP" rev-parse --short HEAD)"; then
   [ "$(val two PATCHED_COMMIT)" = "$(val one PATCHED_COMMIT)" ] && ok "the same commits on a second run, by abbreviated commit" || fail "not reproducible: $(val one PATCHED_COMMIT) vs $(val two PATCHED_COMMIT)"
 else fail "second run failed: $(tail -3 "$TMP/out.txt")"; fi
+
+# Historical refs still have the ReactOS version header path.
+g -C "$UP" checkout -qb legacy-version
+mkdir -p "$UP/sdk/include/reactos"
+g -C "$UP" mv sdk/include/libernt/version.cmake sdk/include/reactos/version.cmake
+g -C "$UP" commit -qm "Historical version path"
+if run legacy legacy-version && [ "$(val legacy LIBERNT_VERSION)" = 0.4.17 ]; then
+  ok "version metadata also works at the historical path"
+else fail "historical version path: $(tail -3 "$TMP/out.txt")"; fi
+g -C "$UP" checkout -q main-nt10
 
 # Negative: the destination exists.
 if run one; then fail "an existing destination was overwritten"; else grep -q 'already exists' "$TMP/out.txt" && ok "negative: an existing destination is refused" || fail "existing destination message"; fi

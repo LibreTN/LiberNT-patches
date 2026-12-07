@@ -159,4 +159,20 @@ dialog is unfinished upstream and not built in.
 
 </details>
 
+<details>
+<summary>Fix Release All and Release All Missing on current upstream, and complete Finnish system resources. Thanks to xet7.</summary>
+
+Source preparation reads the current LiberNT version path and supports the
+historical ReactOS path. Release recovery uses the maintained helper with the
+recorded patch commit and calculates missing checksums from the published
+archives. Both workflows can use a repository-scoped release
+token when GitHub denies publishing with the built-in token.
+
+The Finnish patches track upstream master. They reuse the fork's Finnish
+setup and shell strings and cover the additional settings, session utilities,
+web browser, .NET prompt, and other system texts. Resources for modules
+removed upstream were dropped from the current patch series.
+
+</details>
+
 Thanks to above GitHub users for their contributions and translators for their translations.

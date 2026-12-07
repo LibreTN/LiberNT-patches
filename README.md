@@ -5,7 +5,7 @@ and the scripts that release LiberNT with them at
 [wekan/LiberNT releases](https://github.com/wekan/LiberNT/releases).
 
 This repository carries **no LiberNT source**. A release clones upstream
-`main-nt10` (or a branch, tag or commit you name) **with its whole history**,
+`master` (or a branch, tag or commit you name) **with its whole history**,
 applies these patches on top as ordinary **git commits** on a branch named
 `libernt-patches`, and attaches to a release of
 [wekan/LiberNT](https://github.com/wekan/LiberNT):
@@ -51,7 +51,7 @@ See [the patch format](docs/Design/Patch-format.md).
 From wekan/LiberNT's Actions tab, or with `gh`:
 
 ```sh
-gh workflow run release-all.yml -R wekan/LiberNT                          # upstream main-nt10
+gh workflow run release-all.yml -R wekan/LiberNT                          # upstream master
 gh workflow run release-all.yml -R wekan/LiberNT -f ref=<branch, tag or commit>
 gh workflow run release-all-missing.yml -R wekan/LiberNT                  # complete the newest release
 ```
@@ -66,3 +66,10 @@ its zips locally, and runs the tests. See
 ./build.sh test        # offline, on a fixture repository
 ./build.sh test-real   # the real patches on real upstream LiberNT
 ```
+
+
+If GitHub returns HTTP 403 while creating or uploading a release, set the
+`LIBERNT_RELEASE_TOKEN` Actions secret in `wekan/LiberNT` to a fine-grained
+token restricted to that repository with **Contents: Read and write**.
+Both release workflows use the repository's built-in token when the secret
+is absent.

@@ -5,15 +5,15 @@
 #   tests/real-upstream.sh [upstream-url-or-path] [ref]
 #
 # Defaults: the LiberNT checkout beside this repository (WeKan's .tools/w/LiberNT),
-# which has upstream's history, at its upstream/main-nt10 when it has that
-# remote; else https://github.com/LiberNT/LiberNT.git at main-nt10 (a 1 GB clone).
+# which has upstream's history, at its upstream/master when it has that
+# remote; else https://github.com/LiberNT/LiberNT.git at master (a 1 GB clone).
 # EXPECT_TREE, when set, is the tree the patched commit must have.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 URL="${1:-}"; REF="${2:-}"
 if [ -z "$URL" ] && [ -d "$ROOT/../LiberNT/.git" ]; then
   URL="$ROOT/../LiberNT"
-  [ -n "$REF" ] || REF="$(git -C "$URL" rev-parse -q --verify upstream/main-nt10 || true)"
+  [ -n "$REF" ] || REF="$(git -C "$URL" rev-parse -q --verify upstream/master || true)"
 fi
 URL="${URL:-https://github.com/LiberNT/LiberNT.git}"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/libernt-real.XXXXXX")"
@@ -54,10 +54,54 @@ while IFS= read -r rc; do
   done
 done < <(git -C "$TMP/one" diff --name-only "$(val one UPSTREAM_COMMIT)" HEAD | grep -E '\.rc$' | grep -v '/lang/')
 [ "$broken" -eq 0 ] && ok "every Finnish include it adds points at a file" || fail "$broken broken Finnish include(s)"
+# Compare the printf and FormatMessage inserts in Finnish strings changed by
+# the patch series with the upstream English resource for the same ID.
+if python3 -I - "$TMP/one" "$(val one UPSTREAM_COMMIT)" <<'PYTHON'
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+root = Path(sys.argv[1])
+base = sys.argv[2]
+resource = re.compile(r'^\s*(IDS_\w+)[ \t]+"((?:[^"\\\n]|\\.)*)"', re.M)
+insert = re.compile(
+    r'%(?:%|\d+![^!]+!|(?:\d+\$)?[-+#0 ]*\d*(?:\.\d+)?'
+    r'(?:hh|ll|[hlLzI](?:32|64)?)?[diuoxXfFeEgGaAcCsSpn]|\d+)'
+)
+paths = subprocess.check_output(
+    ["git", "-C", str(root), "diff", "--name-only", base, "HEAD", "--", "**/lang/fi-FI.rc"],
+    text=True,
+)
+failures = []
+for path in paths.splitlines():
+    finnish = root / path
+    english = finnish.with_name("en-US.rc")
+    if not english.is_file() or not finnish.is_file():
+        continue
+    original = subprocess.run(
+        ["git", "-C", str(root), "show", f"{base}:{path}"],
+        capture_output=True, text=True,
+    )
+    before = dict(resource.findall(original.stdout))
+    after = dict(resource.findall(finnish.read_text()))
+    for key, source in resource.findall(english.read_text()):
+        value = after.get(key)
+        if value is not None and value != before.get(key):
+            if sorted(insert.findall(value)) != sorted(insert.findall(source)):
+                failures.append(f"{path}: {key}")
+if failures:
+    print("\n".join(failures), file=sys.stderr)
+    sys.exit(1)
+PYTHON
+then ok "changed Finnish strings preserve the English format inserts"
+else fail "Finnish format inserts"; fi
 # Every message table the patches change compiles with the windmc of the
 # patched tree, as the build runs it, and gives a Finnish (MSG0040B) binary.
 if command -v gcc >/dev/null && command -v iconv >/dev/null; then
-  gcc -O1 -o "$TMP/windmc" "$TMP/one/sdk/tools/windmc/windmc.c" 2>"$TMP/windmc.log" || fail "windmc does not build: $(tail -2 "$TMP/windmc.log")"
+  windmc_libs=()
+  if [ "$(uname -s)" = Darwin ]; then windmc_libs+=(-liconv); fi
+  gcc -O1 -o "$TMP/windmc" "$TMP/one/sdk/tools/windmc/windmc.c" "${windmc_libs[@]}" 2>"$TMP/windmc.log"
   mcs="$(git -C "$TMP/one" diff --name-only "$(val one UPSTREAM_COMMIT)" HEAD | grep '\.mc$' || true)"
   nmc=0; nansi=0
   for mc in $mcs; do
@@ -85,7 +129,7 @@ n="$(grep -c 'CharToOemA(' "$vfdcmd" || true)"
 nmod=0
 for rc in base/applications/wordpad/rsrc.rc base/applications/write/rsrc.rc dll/cpl/joy/joy.rc \
           dll/win32/winmm/winmm.rc base/system/conhost/conhost.rc base/shell/progman/progman.rc \
-          dll/win32/tzres/tzres.rc dll/shellext/shellbtrfs/shellbtrfs.rc; do
+          dll/win32/tzres/tzres.rc; do
   if grep -A2 'LANGUAGE_FI_FI' "$TMP/one/$rc" | grep -q '#include "lang/'; then nmod=$((nmod + 1)); else fail "$rc does not include a Finnish file"; fi
 done
 ok "$nmod modules that carried only English include their Finnish file"

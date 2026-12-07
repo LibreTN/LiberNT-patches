@@ -1,7 +1,7 @@
-From 054f17094b4d8113bccefd7af28416386f19d654 Mon Sep 17 00:00:00 2001
+From 4ac89e3dabf50d7a8c0226f4eaff104a9d6cfe00 Mon Sep 17 00:00:00 2001
 From: Lauri Ojansivu <x@xet7.org>
 Date: Fri, 13 Nov 2026 23:35:03 +0200
-Subject: [PATCH] [WORDPAD][WRITE] Add Finnish (fi-FI) translation
+Subject: [PATCH 1/4] [WORDPAD][WRITE] Add Finnish (fi-FI) translation
 
 Problem: WordPad and write.exe showed English on a Finnish system.
 
@@ -369,7 +369,7 @@ index 00000000000..fe6f7219106
 +END
 +#endif
 diff --git a/base/applications/wordpad/rsrc.rc b/base/applications/wordpad/rsrc.rc
-index 30e8f7ccaf7..58b3fc2d45d 100644
+index cabdd6a763a..7b214c8aa4e 100644
 --- a/base/applications/wordpad/rsrc.rc
 +++ b/base/applications/wordpad/rsrc.rc
 @@ -25,6 +25,9 @@ IDI_RTFDOC ICON "res/document.ico"
@@ -415,7 +415,7 @@ index 00000000000..46dba57c43b
 +    IDS_FAILED, "Wordpadin käynnistäminen epäonnistui"
 +}
 diff --git a/base/applications/write/rsrc.rc b/base/applications/write/rsrc.rc
-index d0b99c75139..860076eb407 100644
+index 0cdeee92580..6c3ca54d7f9 100644
 --- a/base/applications/write/rsrc.rc
 +++ b/base/applications/write/rsrc.rc
 @@ -39,6 +39,9 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
@@ -429,12 +429,13 @@ index d0b99c75139..860076eb407 100644
      #include "lang/Fr.rc"
  #endif
 -- 
-2.56.0
+2.54.0 (Apple Git-157)
 
-From 13509054a29648bac6574d078a536277d2b29196 Mon Sep 17 00:00:00 2001
+
+From c116d7b6f4489c5603df44f9bda6b12dd62a73f2 Mon Sep 17 00:00:00 2001
 From: Lauri Ojansivu <x@xet7.org>
 Date: Fri, 13 Nov 2026 23:36:58 +0200
-Subject: [PATCH] [JOY][WINMM] Add Finnish (fi-FI) translation
+Subject: [PATCH 2/4] [JOY][WINMM] Add Finnish (fi-FI) translation
 
 Problem: The Game Controllers control panel and the multimedia errors
 of winmm, which every MCI and wave program shows, were in English on a
@@ -718,7 +719,7 @@ index 00000000000..7c44cb8565b
 +
 +END
 diff --git a/dll/win32/winmm/winmm.rc b/dll/win32/winmm/winmm.rc
-index 2d23fdf2e2e..2adf0f7bf7a 100644
+index 0e346d38657..5a17ba24a90 100644
 --- a/dll/win32/winmm/winmm.rc
 +++ b/dll/win32/winmm/winmm.rc
 @@ -138,3 +138,8 @@ IDS_MASTER_VOLUME,		"Master Volume"
@@ -731,12 +732,13 @@ index 2d23fdf2e2e..2adf0f7bf7a 100644
 +    #include "lang/winmm_Fi.rc"
 +#endif
 -- 
-2.56.0
+2.54.0 (Apple Git-157)
 
-From c724e582e5dbd6e0e21bf357f53bed7eb23c93a2 Mon Sep 17 00:00:00 2001
+
+From 495ccf40f19a19e6b2d3e56e836bd38abf91e90c Mon Sep 17 00:00:00 2001
 From: Lauri Ojansivu <x@xet7.org>
 Date: Fri, 13 Nov 2026 23:38:13 +0200
-Subject: [PATCH] [CONHOST][PROGMAN] Add Finnish (fi-FI) translation
+Subject: [PATCH 3/4] [CONHOST][PROGMAN] Add Finnish (fi-FI) translation
 
 Problem: The console host's menus and settings dialogs and Program
 Manager were in English on a Finnish system.
@@ -1004,7 +1006,7 @@ index 00000000000..d393314541c
 +    IDS_SYMBOLS_ICO         "Kuvakkeet (*.ico)"
 +END
 diff --git a/base/shell/progman/progman.rc b/base/shell/progman/progman.rc
-index 0850e362c3a..22b698e165f 100644
+index 00c0b60ed04..4e8b7142395 100644
 --- a/base/shell/progman/progman.rc
 +++ b/base/shell/progman/progman.rc
 @@ -182,3 +182,8 @@ PUSHBUTTON    "&Help",             PM_HELP,   135, 65,  60, 15, WS_TABSTOP
@@ -1135,12 +1137,13 @@ index 00000000000..dc805a8421b
 +	COMBOBOX IDC_CNF_EDITION_MODE, 119, 69, 75, 60, CBS_DROPDOWNLIST|WS_VSCROLL|WS_TABSTOP
 +}
 -- 
-2.56.0
+2.54.0 (Apple Git-157)
 
-From 88c3b3fa08660ab8ab482f1f7ece594eafd3219c Mon Sep 17 00:00:00 2001
+
+From ecd0a9c844ab820a8026c2ec7adde114c3e3c2ee Mon Sep 17 00:00:00 2001
 From: Lauri Ojansivu <x@xet7.org>
 Date: Fri, 13 Nov 2026 23:39:41 +0200
-Subject: [PATCH] [TZRES] Add Finnish (fi-FI) time zone names
+Subject: [PATCH 4/4] [TZRES] Add Finnish (fi-FI) time zone names
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -1603,7 +1606,7 @@ index 00000000000..7784193ca52
 +  26290 "(UTC-07:00) Yukon"
 +}
 diff --git a/dll/win32/tzres/tzres.rc b/dll/win32/tzres/tzres.rc
-index 6445803a24a..9d3c12de869 100644
+index d2dce8e4905..2de834656f3 100644
 --- a/dll/win32/tzres/tzres.rc
 +++ b/dll/win32/tzres/tzres.rc
 @@ -442,3 +442,8 @@ STRINGTABLE
@@ -1616,619 +1619,5 @@ index 6445803a24a..9d3c12de869 100644
 +    #include "lang/fi-FI.rc"
 +#endif
 -- 
-2.56.0
-
-From 2045f953d90839b3a0f4f6c9c7cd2badf60048a0 Mon Sep 17 00:00:00 2001
-From: Lauri Ojansivu <x@xet7.org>
-Date: Fri, 13 Nov 2026 23:41:30 +0200
-Subject: [PATCH] [SHELLBTRFS] Add Finnish (fi-FI) translation
-
-Problem: The Btrfs pages of Explorer - properties, balance, scrub,
-devices, send and receive - were in English on a Finnish system.
-
-Why: shellbtrfs.rc, as WinBtrfs has it, carries only English (United
-Kingdom) and no lang/ files.
-
-How: Translate its dialogs and string tables into lang/fi-FI.rc with
-the same ids, controls and printf inserts; API names, RAID levels and
-compression names stay as they are. Include it under LANGUAGE_FI_FI
-with the UTF-8 code page.
----
- dll/shellext/shellbtrfs/lang/fi-FI.rc | 571 ++++++++++++++++++++++++++
- dll/shellext/shellbtrfs/shellbtrfs.rc |   5 +
- 2 files changed, 576 insertions(+)
- create mode 100644 dll/shellext/shellbtrfs/lang/fi-FI.rc
-
-diff --git a/dll/shellext/shellbtrfs/lang/fi-FI.rc b/dll/shellext/shellbtrfs/lang/fi-FI.rc
-new file mode 100644
-index 00000000000..a8c78a69e27
---- /dev/null
-+++ b/dll/shellext/shellbtrfs/lang/fi-FI.rc
-@@ -0,0 +1,571 @@
-+/*
-+ * PROJECT:     WinBtrfs shell extension
-+ * LICENSE:     LGPL-3.0-or-later (https://spdx.org/licenses/LGPL-3.0-or-later)
-+ * PURPOSE:     Finnish resource file, the dialogs and strings of shellbtrfs.rc
-+ * TRANSLATOR:  Copyright 2026 Lauri Ojansivu <x@xet7.org>
-+ */
-+
-+LANGUAGE LANG_FINNISH, SUBLANG_DEFAULT
-+
-+IDD_PROP_SHEET DIALOGEX 0, 0, 235, 271
-+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_DISABLED | WS_CAPTION
-+CAPTION "Inoden ominaisuussivu"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x0
-+BEGIN
-+    LTEXT           "Alitaltio:",IDC_STATIC,14,21,38,8
-+    LTEXT           "Inode:",IDC_STATIC,14,35,21,8
-+    GROUPBOX        "Tietoja",IDC_GROUP_INFORMATION,7,7,221,99
-+    LTEXT           "Tyyppi:",IDC_STATIC,14,49,18,8
-+    GROUPBOX        "POSIX-käyttöoikeudet",IDC_STATIC,7,110,221,102
-+    LTEXT           "Käyttäjä:",IDC_STATIC,14,125,17,8
-+    LTEXT           "Ryhmä:",IDC_STATIC,14,141,22,8
-+    EDITTEXT        IDC_UID,94,123,40,14,ES_AUTOHSCROLL | ES_NUMBER
-+    EDITTEXT        IDC_GID,94,139,40,14,ES_AUTOHSCROLL | ES_NUMBER
-+    LTEXT           "Käyttäjä",IDC_STATIC,14,175,15,8
-+    LTEXT           "Ryhmä",IDC_STATIC,14,186,20,8
-+    LTEXT           "Muut",IDC_STATIC,14,196,22,8
-+    LTEXT           "Luku",IDC_STATIC,50,162,17,8
-+    LTEXT           "Kirjoitus",IDC_STATIC,89,162,18,8
-+    LTEXT           "Suoritus",IDC_STATIC,129,162,30,8
-+    CONTROL         "",IDC_USERR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,54,175,16,10
-+    CONTROL         "",IDC_GROUPR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,54,186,16,10
-+    CONTROL         "",IDC_OTHERR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,54,196,16,10
-+    CONTROL         "",IDC_USERW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,93,175,16,10
-+    CONTROL         "",IDC_GROUPW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,93,186,16,10
-+    CONTROL         "",IDC_OTHERW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,93,196,16,10
-+    CONTROL         "",IDC_USERX,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,135,175,16,10
-+    CONTROL         "",IDC_GROUPX,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,135,186,16,10
-+    CONTROL         "",IDC_OTHERX,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,135,196,16,10
-+    GROUPBOX        "Liput",IDC_STATIC,7,218,221,48
-+    CONTROL         "Poista Copy-on-Write käytöstä",IDC_NODATACOW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,232,86,10
-+    LTEXT           "(tyhjä)",IDC_INODE,78,35,70,8
-+    LTEXT           "(tyhjä)",IDC_TYPE,78,49,116,8
-+    CONTROL         "Pakkaa",IDC_COMPRESS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,246,46,10
-+    LTEXT           "Koko levyllä:",IDC_STATIC,14,63,61,8
-+    CONTROL         "%s (<a>Tiedot</a>)",IDC_SIZE_ON_DISK,"SysLink",WS_TABSTOP,78,63,142,8
-+    COMBOBOX        IDC_COMPRESS_TYPE,63,245,48,13,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-+    CONTROL         "Vain luku -alitaltio",IDC_SUBVOL_RO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,124,232,80,10
-+    LTEXT           "(tyhjä)",IDC_SUBVOL,78,21,70,8
-+    PUSHBUTTON      "&Avaa järjestelmänvalvojana",IDC_OPEN_ADMIN,151,21,70,14
-+    CONTROL         "Aseta UID",IDC_SETUID,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,177,175,40,10
-+    CONTROL         "Aseta GID",IDC_SETGID,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,177,186,40,10
-+    CONTROL         "Tahmea",IDC_STICKY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,177,196,34,10
-+    LTEXT           "Pakkaussuhde:",IDC_STATIC,14,77,61,8
-+    LTEXT           "%1.1f%%",IDC_COMPRESSION_RATIO,78,77,116,8
-+    LTEXT           "Pirstoutuminen:",IDC_STATIC,14,91,61,8
-+    LTEXT           "%1.1f%%",IDC_FRAGMENTATION,78,91,116,8
-+END
-+
-+IDD_SIZE_DETAILS DIALOGEX 0, 0, 212, 98
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Koon tiedot"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,81,77,50,14
-+    LTEXT           "Upotettu:",IDC_STATIC,7,7,21,8
-+    LTEXT           "Pakkaamaton:",IDC_STATIC,7,20,49,8
-+    LTEXT           "ZLIB:",IDC_STATIC,7,33,18,8
-+    LTEXT           "LZO:",IDC_STATIC,7,46,16,8
-+    LTEXT           "(tyhjä)",IDC_SIZE_INLINE,63,7,142,8
-+    LTEXT           "(tyhjä)",IDC_SIZE_UNCOMPRESSED,63,20,142,8
-+    LTEXT           "(tyhjä)",IDC_SIZE_ZLIB,63,33,142,8
-+    LTEXT           "(tyhjä)",IDC_SIZE_LZO,63,46,142,8
-+    LTEXT           "Zstd:",IDC_STATIC,7,59,16,8
-+    LTEXT           "(tyhjä)",IDC_SIZE_ZSTD,63,59,142,8
-+END
-+
-+IDD_VOL_PROP_SHEET DIALOGEX 0, 0, 235, 273
-+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_DISABLED | WS_CAPTION
-+CAPTION "s"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x0
-+BEGIN
-+    LTEXT           "UUID:",IDC_STATIC,7,15,20,8
-+    LTEXT           "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x",IDC_UUID,32,15,294,8
-+    PUSHBUTTON      "Vaihda aseman &kirjain...",IDC_VOL_CHANGE_DRIVE_LETTER,7,30,101,19
-+    PUSHBUTTON      "Näytä &käyttö...",IDC_VOL_SHOW_USAGE,154,69,67,19
-+    PUSHBUTTON      "&Tasapainota...",IDC_VOL_BALANCE,154,127,67,19
-+    PUSHBUTTON      "&Laitteet...",IDC_VOL_DEVICES,154,184,67,19
-+    GROUPBOX        "Käyttö",IDC_STATIC,7,53,221,53
-+    LTEXT           "Näytä yksityiskohtaiset tiedot tiedostojärjestelmän sisäisestä käytöstä. Tämä vastaa Linuxin komentoa ""btrfs fi usage"".",IDC_STATIC,14,66,131,33
-+    GROUPBOX        "Tasapainotus",IDC_STATIC,7,109,221,53
-+    LTEXT           "Tasapainotus lukee ja kirjoittaa uudelleen tiedot ja metatiedot. Sillä voi koota vapaata tilaa yhteen sekä muuntaa RAID-tyypistä toiseen.",IDC_STATIC,15,120,131,39
-+    GROUPBOX        "Laitteet",IDC_STATIC,7,168,221,45
-+    LTEXT           "Voit lisätä tähän tiedostojärjestelmään levyjä tai osioita tai poistaa jo olemassa olevia.",IDC_STATIC,14,181,131,30
-+    GROUPBOX        "Tarkistus",IDC_STATIC,7,221,221,45
-+    LTEXT           "Tarkistus varmistaa tiedostojärjestelmän tiedot ja metatiedot ja korjaa virheet aina kun mahdollista.",IDC_STATIC,15,234,131,27
-+    PUSHBUTTON      "&Tarkista...",IDC_VOL_SCRUB,154,237,67,19
-+END
-+
-+IDD_VOL_USAGE DIALOGEX 0, 0, 235, 242
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Taltion käyttö"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,62,221,50,14
-+    PUSHBUTTON      "&Päivitä",IDC_USAGE_REFRESH,124,221,50,14
-+    EDITTEXT        IDC_USAGE_BOX,7,7,221,208,ES_MULTILINE | ES_AUTOHSCROLL | ES_READONLY | WS_VSCROLL
-+END
-+
-+IDD_BALANCE_OPTIONS DIALOGEX 0, 0, 303, 138
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Tasapainotuksen asetukset"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,91,117,50,14
-+    PUSHBUTTON      "Peruuta",IDCANCEL,161,117,50,14
-+    CONTROL         "&Profiilit:",IDC_PROFILES,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,6,41,10
-+    CONTROL         "Yksittäinen",IDC_PROFILES_SINGLE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,19,35,10
-+    CONTROL         "DUP",IDC_PROFILES_DUP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,30,29,10
-+    CONTROL         "RAID0",IDC_PROFILES_RAID0,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,41,36,10
-+    CONTROL         "RAID1",IDC_PROFILES_RAID1,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,52,36,10
-+    CONTROL         "RAID10",IDC_PROFILES_RAID10,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,63,39,10
-+    CONTROL         "RAID5",IDC_PROFILES_RAID5,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,52,19,36,10
-+    CONTROL         "RAID6",IDC_PROFILES_RAID6,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,52,30,36,10
-+    CONTROL         "RAID1C3",IDC_PROFILES_RAID1C3,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,52,41,44,10
-+    CONTROL         "RAID1C4",IDC_PROFILES_RAID1C4,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,52,52,44,10
-+    CONTROL         "&Käyttö:",IDC_USAGE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,80,37,10
-+    EDITTEXT        IDC_USAGE_START,7,94,19,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "",IDC_USAGE_START_SPINNER,"msctls_updown32",UDS_SETBUDDYINT | UDS_AUTOBUDDY | UDS_ARROWKEYS,25,94,11,14
-+    EDITTEXT        IDC_USAGE_END,58,94,19,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "",IDC_USAGE_END_SPINNER,"msctls_updown32",UDS_SETBUDDYINT | UDS_AUTOBUDDY | UDS_ARROWKEYS,77,94,11,14
-+    LTEXT           "% –",IDC_STATIC,39,97,16,8
-+    CONTROL         "&Laite:",IDC_DEVID,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,104,6,34,10
-+    COMBOBOX        IDC_DEVID_COMBO,141,6,155,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-+    LTEXT           "%",IDC_STATIC,91,97,8,8
-+    CONTROL         "Laite&alue:",IDC_DRANGE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,104,19,59,10
-+    EDITTEXT        IDC_DRANGE_END,159,32,40,14,ES_AUTOHSCROLL | ES_NUMBER
-+    LTEXT           "–",IDC_STATIC,148,34,8,8
-+    EDITTEXT        IDC_DRANGE_START,104,32,40,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "&Virtuaalialue:",IDC_VRANGE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,104,49,59,10
-+    EDITTEXT        IDC_VRANGE_END,160,62,40,14,ES_AUTOHSCROLL | ES_NUMBER
-+    LTEXT           "–",IDC_STATIC,148,64,8,8
-+    EDITTEXT        IDC_VRANGE_START,104,62,40,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "&Raja:",IDC_LIMIT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,104,80,33,10
-+    EDITTEXT        IDC_LIMIT_START,104,94,19,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "",IDC_LIMIT_START_SPINNER,"msctls_updown32",UDS_SETBUDDYINT | UDS_AUTOBUDDY | UDS_ARROWKEYS,123,94,11,14
-+    EDITTEXT        IDC_LIMIT_END,150,94,19,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "",IDC_LIMIT_END_SPINNER,"msctls_updown32",UDS_SETBUDDYINT | UDS_AUTOBUDDY | UDS_ARROWKEYS,169,94,11,14
-+    LTEXT           "–",IDC_STATIC,139,97,8,8
-+    CONTROL         "&Raidat:",IDC_STRIPES,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,210,19,40,10
-+    EDITTEXT        IDC_STRIPES_START,210,32,19,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "",IDC_STRIPES_START_SPINNER,"msctls_updown32",UDS_SETBUDDYINT | UDS_AUTOBUDDY | UDS_ARROWKEYS,228,32,11,14
-+    EDITTEXT        IDC_STRIPES_END,253,32,19,14,ES_AUTOHSCROLL | ES_NUMBER
-+    CONTROL         "",IDC_STRIPES_END_SPINNER,"msctls_updown32",UDS_SETBUDDYINT | UDS_AUTOBUDDY | UDS_ARROWKEYS,272,32,11,14
-+    LTEXT           "–",IDC_STATIC,242,35,8,8
-+    CONTROL         "&Muunna:",IDC_CONVERT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,210,49,36,10
-+    COMBOBOX        IDC_CONVERT_COMBO,248,49,48,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-+    CONTROL         "&Pehmeä",IDC_SOFT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,210,64,28,10
-+END
-+
-+IDD_BALANCE DIALOGEX 0, 0, 254, 167
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Tasapainotus"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,102,146,50,14
-+    CONTROL         "",IDC_BALANCE_PROGRESS,"msctls_progress32",WS_BORDER,7,95,240,14
-+    CONTROL         "&Tiedot",IDC_DATA,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,7,30,10
-+    CONTROL         "&Metatiedot",IDC_METADATA,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,28,45,10
-+    CONTROL         "&Järjestelmä",IDC_SYSTEM,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,51,38,10
-+    PUSHBUTTON      "Asetukset...",IDC_DATA_OPTIONS,70,6,50,14
-+    PUSHBUTTON      "Asetukset...",IDC_METADATA_OPTIONS,70,26,50,14
-+    PUSHBUTTON      "Asetukset...",IDC_SYSTEM_OPTIONS,70,47,50,14
-+    LTEXT           "Tila",IDC_BALANCE_STATUS,8,80,239,8
-+    PUSHBUTTON      "&Aloita tasapainotus",IDC_START_BALANCE,13,117,69,14
-+    PUSHBUTTON      "&Keskeytä / jatka",IDC_PAUSE_BALANCE,93,117,69,14
-+    PUSHBUTTON      "&Peruuta tasapainotus",IDC_CANCEL_BALANCE,173,117,69,14
-+END
-+
-+IDD_DEVICES DIALOGEX 0, 0, 318, 203
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Laitteet"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,207,182,50,14
-+    PUSHBUTTON      "Peruuta",IDCANCEL,261,182,50,14
-+    CONTROL         "",IDC_DEVLIST,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,7,304,144
-+    PUSHBUTTON      "&Lisää laite...",IDC_DEVICE_ADD,7,182,76,14
-+    PUSHBUTTON      "&Päivitä",IDC_DEVICE_REFRESH,7,159,76,14
-+    PUSHBUTTON      "Poista &laite",IDC_DEVICE_REMOVE,93,182,76,14
-+    PUSHBUTTON      "Näytä &tilastot...",IDC_DEVICE_SHOW_STATS,235,159,76,14,WS_DISABLED
-+    PUSHBUTTON      "&Muuta kokoa...",IDC_DEVICE_RESIZE,149,159,76,14,WS_DISABLED
-+END
-+
-+IDD_DEVICE_ADD DIALOGEX 0, 0, 261, 185
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Lisää laite"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,66,164,50,14
-+    PUSHBUTTON      "Peruuta",IDCANCEL,145,164,50,14
-+    CONTROL         "",IDC_DEVICE_TREE,"SysTreeView32",TVS_HASBUTTONS | TVS_HASLINES | TVS_SHOWSELALWAYS | WS_BORDER | WS_HSCROLL | WS_TABSTOP,7,7,247,148
-+END
-+
-+IDD_SCRUB DIALOGEX 0, 0, 254, 162
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Tarkistus"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,102,141,50,14
-+    CONTROL         "",IDC_SCRUB_PROGRESS,"msctls_progress32",WS_BORDER,7,95,240,14
-+    LTEXT           "Tila",IDC_SCRUB_STATUS,8,81,239,8
-+    PUSHBUTTON      "&Aloita tarkistus",IDC_START_SCRUB,13,117,69,14
-+    PUSHBUTTON      "&Keskeytä / jatka",IDC_PAUSE_SCRUB,93,117,69,14
-+    PUSHBUTTON      "&Peruuta tarkistus",IDC_CANCEL_SCRUB,173,117,69,14
-+    EDITTEXT        IDC_SCRUB_INFO,7,7,240,69,ES_MULTILINE | ES_READONLY | WS_VSCROLL
-+END
-+
-+IDD_DEVICE_STATS DIALOGEX 0, 0, 159, 113
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Laitteen tilastot"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,24,91,50,14
-+    LTEXT           "Laite %llx:",IDC_DEVICE_ID,7,7,40,8
-+    LTEXT           "Kirjoitusvirheet:",IDC_STATIC,7,21,79,8
-+    LTEXT           "Lukuvirheet:",IDC_STATIC,7,34,79,8
-+    LTEXT           "Tyhjennysvirheet:",IDC_STATIC,7,47,79,8
-+    LTEXT           "Vioittumisvirheet:",IDC_STATIC,7,60,79,8
-+    LTEXT           "Sukupolvivirheet:",IDC_STATIC,7,73,79,8
-+    RTEXT           "%llu",IDC_WRITE_ERRS,87,21,65,8
-+    RTEXT           "%llu",IDC_READ_ERRS,87,34,65,8
-+    RTEXT           "%llu",IDC_FLUSH_ERRS,87,47,65,8
-+    RTEXT           "%llu",IDC_CORRUPTION_ERRS,87,60,65,8
-+    RTEXT           "%llu",IDC_GENERATION_ERRS,87,73,65,8
-+    PUSHBUTTON      "&Nollaa",IDC_RESET_STATS,85,91,50,14
-+END
-+
-+IDD_RECV_PROGRESS DIALOGEX 0, 0, 311, 83
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Vastaanotetaan alitaltiota"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    PUSHBUTTON      "Peruuta",IDCANCEL,130,62,50,14
-+    CONTROL         "",IDC_RECV_PROGRESS,"msctls_progress32",WS_BORDER,7,33,297,24
-+    LTEXT           "Vastaanotetaan alitaltiota...",IDC_RECV_MSG,7,7,297,18
-+END
-+
-+IDD_SEND_SUBVOL DIALOGEX 0, 0, 288, 149
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Lähetä alitaltio"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "&Kirjoitus",IDOK,83,128,50,14
-+    PUSHBUTTON      "&Sulje",IDCANCEL,156,128,50,14
-+    EDITTEXT        IDC_STREAM_DEST,57,7,166,14,ES_AUTOHSCROLL
-+    LTEXT           "Virta:",IDC_STATIC,7,11,26,8
-+    PUSHBUTTON      "&Selaa...",IDC_BROWSE,231,7,50,14
-+    LTEXT           "Valitse alitaltiovirran kohde.",IDC_SEND_STATUS,7,93,274,22
-+    CONTROL         "Lisäävä",IDC_INCREMENTAL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,32,54,10
-+    EDITTEXT        IDC_PARENT_SUBVOL,69,29,154,14,ES_AUTOHSCROLL | WS_DISABLED
-+    PUSHBUTTON      "&Selaa...",IDC_PARENT_BROWSE,231,29,50,14,WS_DISABLED
-+    LTEXT           "Kloonauslähteet:",IDC_STATIC,7,52,46,8
-+    LISTBOX         IDC_CLONE_LIST,69,50,154,36,LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
-+    PUSHBUTTON      "&Lisää...",IDC_CLONE_ADD,231,50,50,14
-+    PUSHBUTTON      "&Poista",IDC_CLONE_REMOVE,231,69,50,14,WS_DISABLED
-+END
-+
-+IDD_RESIZE DIALOGEX 0, 0, 279, 133
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Muuta laitteen kokoa"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,81,112,50,14
-+    PUSHBUTTON      "Peruuta",IDCANCEL,148,112,50,14
-+    LTEXT           "Laite %llx:",IDC_RESIZE_DEVICE_ID,18,21,238,8
-+    LTEXT           "Nykyinen koko: %s",IDC_RESIZE_CURSIZE,18,37,238,8
-+    CONTROL         "",IDC_RESIZE_SLIDER,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,7,74,265,24
-+    LTEXT           "Uusi koko: %s",IDC_RESIZE_NEWSIZE,18,53,238,8
-+END
-+
-+IDD_DRIVE_LETTER DIALOGEX 0, 0, 131, 61
-+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Vaihda aseman kirjain"
-+FONT 8, "MS Shell Dlg", 400, 0, 0x1
-+BEGIN
-+    DEFPUSHBUTTON   "OK",IDOK,7,40,50,14
-+    PUSHBUTTON      "Peruuta",IDCANCEL,74,40,50,14
-+    COMBOBOX        IDC_DRIVE_LETTER_COMBO,64,17,60,30,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
-+    LTEXT           "Aseman kirjain:",IDC_STATIC,15,19,45,8
-+END
-+
-+
-+/////////////////////////////////////////////////////////////////////////////
-+//
-+// DESIGNINFO
-+//
-+
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_NEW_SUBVOL_HELP_TEXT "Luo uuden Btrfs-alitaltion."
-+    IDS_NEW_SUBVOL          "&Uusi alitaltio"
-+    IDS_NEW_SUBVOL_FILENAME "Uusi alitaltio"
-+    IDS_CREATE_SNAPSHOT     "Luo tilannevedos"
-+    IDS_CREATE_SNAPSHOT_HELP_TEXT "Luo Btrfs-alitaltiosta tilannevedoksen."
-+    IDS_SNAPSHOT_FILENAME   "Tilannevedos kohteesta %s (%04u-%02u-%02u)"
-+    IDS_PROP_SHEET_TITLE    "Btrfs-ominaisuudet"
-+    IDS_INODE_FILE          "Tiedosto"
-+    IDS_INODE_DIR           "Hakemisto"
-+    IDS_INODE_CHAR          "Merkkilaite (pää %llu, ala %llu)"
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_INODE_BLOCK         "Lohkolaite (pää %llu, ala %llu)"
-+    IDS_INODE_FIFO          "FIFO"
-+    IDS_INODE_SOCKET        "Pistoke"
-+    IDS_INODE_SYMLINK       "Symbolinen linkki"
-+    IDS_INODE_UNKNOWN       "Tuntematon inoden tyyppi %x"
-+    IDS_CANNOT_FIND_DEVICE  "Laitetta ei löydy."
-+    IDS_SIZE_BYTE           "%s tavu"
-+    IDS_SIZE_BYTES          "%s tavua"
-+    IDS_SIZE_KB             "%1.1f KB"
-+    IDS_SIZE_MB             "%1.1f MB"
-+    IDS_SIZE_GB             "%1.1f GB"
-+    IDS_SIZE_TB             "%1.1f TB"
-+    IDS_SIZE_PB             "%1.1f PB"
-+    IDS_SIZE_EB             "%1.1f EB"
-+    IDS_VARIOUS             "(useita)"
-+    IDS_INODE_CHAR_SIMPLE   "Merkkilaite"
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_INODE_BLOCK_SIMPLE  "Lohkolaite"
-+    IDS_VOL_PROP_SHEET_TITLE "Btrfs"
-+    IDS_SIZE_LARGE          "%s (%s)"
-+    IDS_SINGLE              "yksittäinen"
-+    IDS_DUP                 "DUP"
-+    IDS_RAID0               "RAID0"
-+    IDS_RAID1               "RAID1"
-+    IDS_RAID10              "RAID10"
-+    IDS_RAID5               "RAID5"
-+    IDS_RAID6               "RAID6"
-+    IDS_USAGE_DATA          "Tiedot, %s: koko: %s, käytetty: %s"
-+    IDS_USAGE_MIXED         "Tiedot / metatiedot, %s: koko: %s, käytetty: %s"
-+    IDS_USAGE_METADATA      "Metatiedot, %s: koko: %s, käytetty: %s"
-+    IDS_USAGE_SYSTEM        "Järjestelmä, %s: koko: %s, käytetty: %s"
-+    IDS_USAGE_UNALLOC       "Varaamatta:"
-+    IDS_UNKNOWN_DEVICE      "(tuntematon laite %llu)"
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_USAGE_DEV_SIZE      "Laitteen koko:\t\t%s"
-+    IDS_USAGE_DEV_ALLOC     "Laitteesta varattu:\t\t%s"
-+    IDS_USAGE_DEV_UNALLOC   "Laitteesta varaamatta:\t\t%s"
-+    IDS_USAGE_DATA_RATIO    "Tietojen suhde:\t\t%1.2f"
-+    IDS_USAGE_METADATA_RATIO "Metatietojen suhde:\t\t%1.2f"
-+    IDS_NO_BALANCE          "Tasapainotus ei ole käynnissä."
-+    IDS_SINGLE2             "Yksittäinen"
-+    IDS_DEVID_LIST          "%llu: %s"
-+    IDS_BALANCE_RUNNING     "Tasapainotus on käynnissä (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_DRANGE_END_BEFORE_START "Laitealueen loppu on ennen alkua."
-+    IDS_VRANGE_END_BEFORE_START "Virtuaalialueen loppu on ennen alkua."
-+    IDS_LIMIT_END_BEFORE_START "Rajan loppu on ennen alkua."
-+    IDS_STRIPES_END_BEFORE_START "Raitojen loppu on ennen alkua."
-+    IDS_USAGE_END_BEFORE_START "Käytön loppu on ennen alkua."
-+    IDS_ERROR               "Virhe"
-+    IDS_BALANCE_COMPLETE    "Tasapainotus valmistui onnistuneesti."
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_BALANCE_PAUSED      "Tasapainotus on keskeytetty (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_BALANCE_CANCELLED   "Tasapainotus peruutettiin."
-+    IDS_DEVLIST_ID          "ID"
-+    IDS_DEVLIST_DESC        "Kuvaus"
-+    IDS_DEVLIST_READONLY    "Vain luku"
-+    IDS_DEVLIST_SIZE        "Koko"
-+    IDS_DEVLIST_READONLY_YES "Kyllä"
-+    IDS_DEVLIST_READONLY_NO "Ei"
-+    IDS_DEVLIST_ALLOC       "Varattu"
-+    IDS_DEVLIST_ALLOC_PC    "%"
-+    IDS_BALANCE_RUNNING_REMOVAL
-+                            "Poistetaan laitetta %llu (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_BALANCE_PAUSED_REMOVAL
-+                            "Laitteen %llu poisto keskeytetty (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_BALANCE_CANCELLED_REMOVAL "Laitteen poisto peruutettiin."
-+    IDS_BALANCE_COMPLETE_REMOVAL "Laitteen poisto valmistui onnistuneesti."
-+    IDS_PARTITION           "Osio %u"
-+    IDS_WHOLE_DISK          "Koko levy"
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_CANNOT_REMOVE_RAID  "Nykyiset RAID-tasot eivät salli tämän laitteen poistamista. Sinun on tehtävä muuntava tasapainotus ennen kuin voit jatkaa."
-+    IDS_REMOVE_DEVICE_CONFIRMATION
-+                            "Haluatko varmasti poistaa laitteen %s, %s?"
-+    IDS_CONFIRMATION_TITLE  "Vahvistus"
-+    IDS_ADD_DEVICE_CONFIRMATION
-+                            "Haluatko varmasti lisätä tämän laitteen?"
-+    IDS_ADD_DEVICE_CONFIRMATION_FS
-+                            "Haluatko varmasti lisätä tämän laitteen? Siinä näyttää jo olevan tiedostojärjestelmä (%s)."
-+    IDS_BALANCE_FAILED      "Tasapainotus epäonnistui (virhe %08x, %s)"
-+    IDS_BALANCE_FAILED_REMOVAL "Laitteen poisto epäonnistui (virhe %08x, %s)"
-+    IDS_DISK_NUM            "Levy %u"
-+    IDS_DISK_PART_NUM       "Levy %u, osio %u"
-+    IDS_NO_SCRUB            "Tarkistus ei ole käynnissä."
-+    IDS_SCRUB_RUNNING       "Tarkistus käynnissä (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_SCRUB_FINISHED      "Tarkistus päättyi."
-+    IDS_SCRUB_PAUSED        "Tarkistus keskeytetty (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_SCRUB_MSG_STARTED   "Tarkistus alkoi %s %s."
-+    IDS_SCRUB_MSG_RECOVERABLE_DATA
-+                            "Toivuttiin tietojen tarkistussummavirheestä kohdassa %llx laitteella %llx."
-+    IDS_SCRUB_MSG_RECOVERABLE_METADATA
-+                            "Toivuttiin metatietojen tarkistussummavirheestä kohdassa %llx laitteella %llx."
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_SCRUB_MSG_UNRECOVERABLE_DATA
-+                            "Korjaamaton tietojen tarkistussummavirhe kohdassa %llx laitteella %llx (%.*s, siirtymä %llx)"
-+    IDS_SCRUB_MSG_UNRECOVERABLE_DATA_SUBVOL
-+                            "Korjaamaton tietojen tarkistussummavirhe kohdassa %llx laitteella %llx (alitaltio %llx, %.*s, siirtymä %llx)"
-+    IDS_SCRUB_MSG_UNRECOVERABLE_METADATA
-+                            "Korjaamaton metatietojen tarkistussummavirhe kohdassa %llx laitteella %llx (juuri %llx, taso %x)"
-+    IDS_SCRUB_MSG_UNRECOVERABLE_METADATA_FIRSTITEM
-+                            "Korjaamaton metatietojen tarkistussummavirhe kohdassa %llx laitteella %llx (juuri %llx, taso %x, ensimmäinen kohde %llx,%x,%llx)"
-+    IDS_SCRUB_MSG_FINISHED  "Tarkistus päättyi %s %s."
-+    IDS_SCRUB_MSG_SUMMARY   "Tarkistettiin %s %llu sekunnissa (%s/s)."
-+    IDS_BALANCE_SCRUB_RUNNING "Tasapainotusta ei voi aloittaa tarkistuksen aikana."
-+    IDS_SCRUB_BALANCE_RUNNING "Tarkistusta ei voi aloittaa tasapainotuksen aikana."
-+    IDS_SCRUB_MSG_SUMMARY_ERRORS_RECOVERABLE "Toivuttiin %llu virheestä."
-+    IDS_SCRUB_MSG_SUMMARY_ERRORS_UNRECOVERABLE
-+                            "Löytyi %llu korjaamatonta virhettä."
-+    IDS_SCRUB_FAILED        "Tarkistus epäonnistui virheellä %08x."
-+    IDS_LOCK_FAILED         "Taltiota ei voi lukita: virhe %08x. Varmista, ettei tiedostoja ole auki ja että olet sulkenut kaikki Resurssienhallinnan ikkunat."
-+    IDS_SCRUB_MSG_RECOVERABLE_PARITY
-+                            "Toivuttiin pariteettivirheestä kohdassa %llx laitteella %llx."
-+    IDS_COMPRESS_ANY        "(mikä tahansa)"
-+    IDS_COMPRESS_ZLIB       "Zlib"
-+    IDS_COMPRESS_LZO        "LZO"
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_STANDALONE_PROPSHEET_TITLE "Inoden ominaisuussivu"
-+    IDS_REFLINK_PASTE       "Liitä &viitelinkkinä"
-+    IDS_REFLINK_PASTE_HELP  "Tee tiedostoista kevyt kopio viitelaskennan avulla."
-+    IDS_RECV_SUBVOL         "&Vastaanota alitaltio..."
-+    IDS_RECV_SUBVOL_HELP    "Luo uudelleen aiemmin viety alitaltio."
-+    IDS_RECV_CANT_OPEN_FILE "%S: kohdetta %s ei voitu avata (virhe %u, %s)."
-+    IDS_RECV_READFILE_FAILED "ReadFile epäonnistui (virhe %u, %s)."
-+    IDS_OUT_OF_MEMORY       "Muisti loppui."
-+    IDS_RECV_UNKNOWN_COMMAND "Havaittiin tunnistamaton komento %u."
-+    IDS_RECV_CANT_OPEN_PATH "Polkua %s ei voitu avata (virhe %u, %s)."
-+    IDS_RAID1C3             "RAID1C3"
-+    IDS_RECV_CREATE_SUBVOL_FAILED
-+                            "FSCTL_BTRFS_CREATE_SUBVOL palautti %08x (%s)."
-+    IDS_RECV_MISSING_PARAM  "%S: parametria %s ei löytynyt."
-+    IDS_RECV_SHORT_PARAM    "%S: parametrin %s pituus oli %u, odotettiin %u."
-+    IDS_RECV_MKNOD_FAILED   "FSCTL_BTRFS_MKNOD palautti %08x (%s)."
-+    IDS_RECV_SET_REPARSE_POINT_FAILED
-+                            "FSCTL_SET_REPARSE_POINT palautti %08x (%s)."
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_RECV_MOVEFILE_FAILED "MoveFile (%s -> %s) epäonnistui (virhe %u, %s)."
-+    IDS_RECV_SETFILEPOINTER_FAILED "SetFilePointer epäonnistui (virhe %u, %s)."
-+    IDS_RECV_WRITEFILE_FAILED "WriteFile epäonnistui (virhe %u, %s)."
-+    IDS_RECV_CREATEHARDLINK_FAILED
-+                            "CreateHardLink (%s -> %s) epäonnistui (virhe %u, %s)."
-+    IDS_RECV_SETENDOFFILE_FAILED "SetEndOfFile epäonnistui (virhe %u, %s)."
-+    IDS_RECV_CANT_CREATE_FILE "Kohdetta %s ei voitu luoda (virhe %u, %s)."
-+    IDS_RAID1C4             "RAID1C4"
-+    IDS_RECV_SETINODEINFO_FAILED
-+                            "FSCTL_BTRFS_SET_INODE_INFO palautti %08x (%s)."
-+    IDS_RECV_SUCCESS        "Vastaanotettiin onnistuneesti 1 alitaltio."
-+    IDS_RECV_BUTTON_OK      "OK"
-+    IDS_RECV_SETFILEATTRIBUTES_FAILED
-+                            "SetFileAttributes epäonnistui (virhe %u, %s)."
-+    IDS_RECV_GETFILEATTRIBUTES_FAILED
-+                            "GetFileAttributes epäonnistui (virhe %u, %s)."
-+    IDS_RECV_CSUM_ERROR     "Tarkistussummavirhe."
-+    IDS_RECV_NOT_A_SEND_STREAM "Tiedosto ei ollut lähetysvirta."
-+    IDS_RECV_UNSUPPORTED_VERSION "Versiota %u ei tueta."
-+    IDS_RECV_SETEAFILE_FAILED "NtSetEaFile palautti %08x (%s)."
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_RECV_RECEIVED_SUBVOL_FAILED
-+                            "FSCTL_BTRFS_RECEIVED_SUBVOL palautti %08x (%s)."
-+    IDS_RECV_SETSECURITYOBJECT_FAILED
-+                            "NtSetSecurityObject palautti %08x (%s)."
-+    IDS_RECV_SETXATTR_FAILED "FSCTL_BTRFS_SET_XATTR palautti %08x (%s)."
-+    IDS_RECV_CREATETHREAD_FAILED "CreateThread epäonnistui (virhe %u, %s)."
-+    IDS_RECV_FILE_TRUNCATED "Tiedosto oli katkaistu."
-+    IDS_RECV_RESERVE_SUBVOL_FAILED
-+                            "FSCTL_BTRFS_RESERVE_SUBVOL palautti %08x (%s)."
-+    IDS_RECV_CANCELLED      "Vastaanotto peruutettiin."
-+    IDS_RECV_CANT_FIND_PARENT_SUBVOL "Ylätason alitaltiota ei löytynyt."
-+    IDS_RECV_FIND_SUBVOL_FAILED "FSCTL_BTRFS_FIND_SUBVOL palautti %08x (%s)."
-+    IDS_RECV_CREATE_SNAPSHOT_FAILED
-+                            "FSCTL_BTRFS_CREATE_SNAPSHOT palautti %08x (%s)."
-+    IDS_RECV_GETVOLUMEPATHNAME_FAILED
-+                            "GetVolumePathName epäonnistui (virhe %u, %s)."
-+    IDS_RECV_DELETEFILE_FAILED "DeleteFile epäonnistui kohteelle %s (virhe %u, %s)."
-+    IDS_RECV_REMOVEDIRECTORY_FAILED
-+                            "RemoveDirectory epäonnistui kohteelle %s (virhe %u, %s)."
-+    IDS_RECV_CANT_FIND_CLONE_SUBVOL "Kloonattavaa alitaltiota ei löytynyt."
-+    IDS_RECV_GETFILESIZEEX_FAILED "GetFileSizeEx epäonnistui (virhe %u, %s)."
-+    IDS_RECV_DUPLICATE_EXTENTS_FAILED
-+                            "FSCTL_DUPLICATE_EXTENTS_TO_FILE palautti %08x (%s)."
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_RECV_SUCCESS_PLURAL "Vastaanotettiin onnistuneesti %u alitaltiota."
-+    IDS_SEND_SUBVOL         "&Lähetä alitaltio..."
-+    IDS_SEND_SUBVOL_HELP    "Vie alitaltion, jotta sen voi luoda uudelleen toiselle taltiolle."
-+    IDS_SEND_CANT_OPEN_FILE "Virhe avattaessa tiedostoa %s (virhe %u, %s)."
-+    IDS_SEND_CANT_OPEN_DIR  "Virhe avattaessa hakemistoa %s (virhe %u, %s)."
-+    IDS_SEND_FSCTL_BTRFS_SEND_SUBVOL_FAILED
-+                            "FSCTL_BTRFS_SEND_SUBVOL palautti virheen %08x (%s)."
-+    IDS_SEND_FSCTL_BTRFS_READ_SEND_BUFFER_FAILED
-+                            "FSCTL_BTRFS_READ_SEND_BUFFER palautti virheen %08x (%s)."
-+    IDS_SEND_SUCCESS        "Virta kirjoitettiin onnistuneesti."
-+    IDS_SEND_WRITEFILE_FAILED "Tiedostoon kirjoittaminen epäonnistui (virhe %u, %s)."
-+    IDS_SEND_GET_FILE_INFO_FAILED
-+                            "GetFileInformationByHandle epäonnistui (virhe %u, %s)."
-+    IDS_SEND_NOT_READONLY   "Alitaltio ei ole vain luku -tilassa."
-+    IDS_NOT_SUBVOL          "Hakemisto ei ollut alitaltio."
-+    IDS_GET_FILE_IDS_FAILED "FSCTL_BTRFS_GET_FILE_IDS palautti virheen %08x (%s)."
-+    IDS_SHPARSEDISPLAYNAME_FAILED "SHParseDisplayName epäonnistui."
-+    IDS_SHGETPATHFROMIDLIST_FAILED "SHGetPathFromIDList epäonnistui."
-+    IDS_SEND_PARENT_NOT_READONLY "Ylätason alitaltio ei ole vain luku -tilassa."
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_SEND_CANCEL         "&Peruuta"
-+    IDS_SEND_WRITING        "Kirjoitetaan..."
-+    IDS_MISSING             "(puuttuu)"
-+    IDS_RESIZE_SUCCESSFUL   "Laitteen %llx koko muutettiin onnistuneesti: %s."
-+    IDS_BALANCE_RUNNING_SHRINK
-+                            "Pienennetään laitetta %llu (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_BALANCE_PAUSED_SHRINK
-+                            "Laitteen %llu pienentäminen keskeytetty (%llu / %llu lohkoa käsitelty, %1.1f%%)"
-+    IDS_BALANCE_CANCELLED_SHRINK "Laitteen pienentäminen peruutettiin."
-+    IDS_BALANCE_COMPLETE_SHRINK "Laite pienennettiin onnistuneesti."
-+    IDS_BALANCE_FAILED_SHRINK "Laitteen pienentäminen epäonnistui (virhe %08x, %s)"
-+    IDS_COMPRESS_ZSTD       "Zstd"
-+    IDS_REGCREATEKEY_FAILED "RegCreateKey palautti %08x"
-+    IDS_REGSETVALUEEX_FAILED "RegSetValueEx palautti %08x"
-+    IDS_REGCLOSEKEY_FAILED  "RegCloseKey palautti %08x"
-+    IDS_CANT_REFLINK_DIFFERENT_FS
-+                            "Kahden eri tiedostojärjestelmän välille ei voi luoda viitelinkkiä."
-+END
-+
-+STRINGTABLE
-+BEGIN
-+    IDS_INITCOMMONCONTROLSEX_FAILED "InitCommonControlsEx epäonnistui."
-+    IDS_CANT_OPEN_MOUNTMGR  "Liitoshallinnan kahvaa ei saatu."
-+    IDS_TVM_INSERTITEM_FAILED "TVM_INSERTITEM epäonnistui."
-+    IDS_RECV_PATH_TOO_LONG  "%S: polku oli liian pitkä."
-+END
-+
-+
-diff --git a/dll/shellext/shellbtrfs/shellbtrfs.rc b/dll/shellext/shellbtrfs/shellbtrfs.rc
-index 5140d8d3498..ba374eaf297 100644
---- a/dll/shellext/shellbtrfs/shellbtrfs.rc
-+++ b/dll/shellext/shellbtrfs/shellbtrfs.rc
-@@ -835,3 +835,8 @@ END
- /////////////////////////////////////////////////////////////////////////////
- #endif    // not APSTUDIO_INVOKED
- 
-+
-+#ifdef LANGUAGE_FI_FI
-+#pragma code_page(65001)
-+    #include "lang/fi-FI.rc"
-+#endif
--- 
-2.56.0
+2.54.0 (Apple Git-157)
 
